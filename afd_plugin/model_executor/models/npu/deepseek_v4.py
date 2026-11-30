@@ -418,6 +418,15 @@ class AFDDeepseekV4DecoderLayer(native.DeepseekV4DecoderLayer):
 
         if config is None:
             config = vllm_config.model_config.hf_config
+        # The native 0.34 decoder restores the array that Ascend Attention and
+        # the KV cache use to select SWA, C4 and C128. AFD builds the layers
+        # itself, including when a draft supplies its own config.
+        if getattr(config, "compress_ratios", None) is None:
+            from vllm.transformers_utils.deepseek_v4_utils import get_compress_ratios
+
+            compress_ratios = get_compress_ratios(config)
+            if compress_ratios:
+                config.compress_ratios = list(compress_ratios)
         # ### PATCH START: AFD decoder metadata
         self.vllm_config = vllm_config
         self.config = config

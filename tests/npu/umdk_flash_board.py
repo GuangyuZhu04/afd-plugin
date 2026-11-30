@@ -8,6 +8,99 @@ import json
 import os
 from datetime import timedelta
 from pathlib import Path
+from types import SimpleNamespace
+
+
+def dsa_builder(device, ratio, *, indexer=False):
+    """Instantiate the pinned builder with one layer and a BF16 paged KV cache."""
+    import torch
+    import vllm_ascend.ops  # noqa: F401 -- same import order as the worker
+    from transformers import DeepseekV4Config
+    from vllm.config import CUDAGraphMode
+    from vllm_ascend.attention.dsa_attn_kv_plan import get_dsa_attn_kv_plan
+    from vllm_ascend.attention.dsa_v1 import (
+        AscendDSAAttentionMetadataBuilder,
+        AscendDSAIndexerMetadataBuilder,
+        AscendDSASWAMetadataBuilder,
+    )
+    from vllm_ascend.core.kv_cache_interface import AscendMLAAttentionSpec
+
+    layer = "model.layers.0.self_attn"
+    hf = DeepseekV4Config()
+    cfg = SimpleNamespace(
+        model_config=SimpleNamespace(hf_config=hf, get_head_size=lambda: hf.head_dim),
+        scheduler_config=SimpleNamespace(max_num_seqs=1, max_num_batched_tokens=4),
+        compilation_config=SimpleNamespace(
+            cudagraph_mode=CUDAGraphMode.NONE,
+            static_forward_context={layer: torch.nn.Module()},
+        ),
+        cache_config=SimpleNamespace(cache_dtype="bfloat16"),
+        speculative_config=None,
+    )
+    spec = AscendMLAAttentionSpec(
+        block_size=128,
+        num_kv_heads=1,
+        head_size=512,
+        dtype=torch.bfloat16,
+        tokens_per_state=ratio,
+    )
+    if not get_dsa_attn_kv_plan(cfg, ratio).uses_sparse_flash_mla:
+        raise RuntimeError("This A5 BF16 test requires the SparseFlashMla cache plan")
+    cls = (
+        AscendDSAIndexerMetadataBuilder
+        if indexer
+        else (
+            AscendDSASWAMetadataBuilder
+            if ratio == 1
+            else AscendDSAAttentionMetadataBuilder
+        )
+    )
+    return cls(spec, [layer], cfg, device)
+
+
+def cached_sas(builder, published, starts, lengths):
+    # A sibling group can publish first. Exercise the native builder write and
+    # consume its returned tensor, including the variant used by the eager path.
+    layer = builder.cache_group_key
+    cache = {("sas", layer, 127, 0, False): published}
+    return builder._build_sas_metadata(
+        cache, layer, starts, lengths, 4, 4, None, None, 127, 0, False
+    )
+
+
+def check_dsa_buffers():
+    """Check installed builders and both generations of a cached payload on CPU."""
+    import torch
+
+    device = torch.device("cpu")
+    starts = torch.tensor([0, 4], dtype=torch.int32)
+    lengths = starts[1:]
+    # Word counts observed on the device; independent of native Python constants.
+    sas = torch.arange(2048, dtype=torch.int32)
+    qli = torch.arange(1024, dtype=torch.int32)
+    for ratio in (1, 4, 128):
+        builder = dsa_builder(device, ratio)
+        for deferred in (False, True):
+            if deferred:
+                builder.enable_device_metadata()
+            first = cached_sas(builder, sas, starts, lengths)
+            torch.testing.assert_close(first, sas, rtol=0, atol=0)
+            updated = cached_sas(builder, sas + 2048, starts, lengths)
+            torch.testing.assert_close(updated, sas + 2048, rtol=0, atol=0)
+            if first.data_ptr() != updated.data_ptr():
+                raise RuntimeError(
+                    "The same SAS cache group changed its output address"
+                )
+        print(
+            f"BF16 KV ratio={ratio} {type(builder).__name__} "
+            f"SAS={updated.numel()} int32",
+            flush=True,
+        )
+    builder = dsa_builder(device, 4, indexer=True)
+    for published in (qli, qli + 1024):
+        result = builder._build_qli_metadata({"qli": published}, starts, lengths, 4, 4)
+        torch.testing.assert_close(result, published, rtol=0, atol=0)
+    print(f"{type(builder).__name__} QLI={result.numel()} int32", flush=True)
 
 
 def capabilities():
@@ -22,6 +115,15 @@ def capabilities():
     )
 
     print(json.dumps(check_umdk_mxfp_stack()), flush=True)
+    if os.environ.get("AFD_CHECK_MOUNTED_URMA") == "1":
+        for library in (
+            "/usr/lib64/liburma.so",
+            "/usr/lib64/liburma_common.so",
+            "/usr/lib64/urma/liburma-udma.so",
+            "/usr/lib64/urma/liburma_ubagg.so",
+        ):
+            ctypes.CDLL(library)
+            print(f"Mounted URMA library loaded: {library}", flush=True)
     vendors = umdk_worker_environment()
     symbols = (
         "aclnnHcPre",
@@ -53,6 +155,7 @@ def capabilities():
         )
     extension = load_umdk_attention_extension(indexed=True)
     load_umdk_ffn_extension()
+    check_dsa_buffers()
     print(
         json.dumps(
             {
@@ -70,10 +173,6 @@ def attention():
     import torch_npu  # noqa: F401
     import vllm_ascend.ops  # noqa: F401 -- initialize native ops in worker import order
     from vllm_ascend.attention import sparse_flash_mla
-    from vllm_ascend.attention.dsa_v1 import (
-        QLI_METADATA_BUFFER_SIZE,
-        SPARSE_FLASH_MLA_METADATA_BUFFER_SIZE,
-    )
     from vllm_ascend.device.device_op import DeviceOperator
 
     from afd_plugin.compat.npu.umdk_mxfp_stack import load_umdk_attention_extension
@@ -108,9 +207,7 @@ def attention():
     lengths = starts[1:].contiguous()
     kv = torch.ones((1, block, 1, dim), device="npu", dtype=torch.bfloat16)
     table = torch.zeros((1, 1), device="npu", dtype=torch.int32)
-    metadata = torch.empty(
-        SPARSE_FLASH_MLA_METADATA_BUFFER_SIZE, dtype=torch.int32, device="npu"
-    )
+    builder = dsa_builder(starts.device, 1)
     for heads in (1, 2, 4, 8):
         common = dict(
             cu_seqlens_q=starts,
@@ -137,12 +234,12 @@ def attention():
         raw = sparse_flash_mla.sparse_flash_mla_metadata(**inputs)
         torch.npu.synchronize()
         print(f"heads={heads} SAS producer={tuple(raw.shape)} {raw.dtype}", flush=True)
-        if raw.shape != metadata.shape or raw.dtype != metadata.dtype:
+        if raw.shape != (2048,) or raw.dtype != torch.int32:
             raise RuntimeError(
-                f"SparseFlashMla producer {raw.shape}/{raw.dtype} disagrees with "
-                f"native 0.34 buffer {metadata.shape}/{metadata.dtype}"
+                f"SparseFlashMla producer {raw.shape}/{raw.dtype}, expected INT32[2048]"
             )
-        metadata.copy_(raw)
+        metadata = cached_sas(builder, raw, starts, lengths)
+        torch.testing.assert_close(metadata, raw, rtol=0, atol=0)
         print(f"heads={heads} SAS consumer={tuple(metadata.shape)}", flush=True)
         query = torch.zeros((tokens, heads, dim), dtype=torch.bfloat16, device="npu")
         output, _ = sparse_flash_mla.sparse_flash_mla(
@@ -183,10 +280,13 @@ def attention():
     )
     torch.npu.synchronize()
     print(f"QLI producer={tuple(qli.shape)} {qli.dtype}", flush=True)
-    if qli.shape != (QLI_METADATA_BUFFER_SIZE,) or qli.dtype != torch.int32:
+    if qli.shape != (1024,) or qli.dtype != torch.int32:
         raise RuntimeError(
             "QLI metadata does not match the pinned builder's own buffer"
         )
+    indexer = dsa_builder(starts.device, 4, indexer=True)
+    result = indexer._build_qli_metadata({"qli": qli}, starts, lengths, tokens, tokens)
+    torch.testing.assert_close(result, qli, rtol=0, atol=0)
 
 
 def hccl():

@@ -21,10 +21,10 @@ mode=${1:-source}
 case "$mode" in source|wheels|installed) ;; *) echo "Expected source, wheels or installed" >&2; exit 2;; esac
 [[ $# -le 1 ]] || exit 2
 : "${AFD_WORK:?set AFD_WORK to a persistent directory outside the checkout}"
-repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
-mkdir -p "$AFD_WORK"
-work=$(cd "$AFD_WORK" && pwd -P)
-case "$work/" in "$repo/"*) echo "AFD_WORK must be outside $repo" >&2; exit 2;; esac
+repo=$(realpath -- "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)")
+work=$(realpath -m -- "$AFD_WORK")
+case "$work" in /|"$repo"|"$repo"/*) echo "AFD_WORK must be a dedicated directory outside $repo" >&2; exit 2;; esac
+mkdir -p -- "$work"
 cann=${CANN_ENV:-/usr/local/Ascend/ascend-toolkit/set_env.sh}
 [[ -r $cann ]] || { echo "Missing CANN environment: $cann" >&2; exit 1; }
 source "$cann"

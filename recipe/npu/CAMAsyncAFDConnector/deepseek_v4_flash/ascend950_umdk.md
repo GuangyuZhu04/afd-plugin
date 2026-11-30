@@ -1,7 +1,8 @@
 # 在 8 张 Ascend 950 上启动 DeepSeek-V4-Flash
 
 本分支直接适配官方 0.34 主仓。换机部署使用本分支的插件和 CANN 9.3.0 A5 环境，
-Attention 使用原生的 SAS/QLI 缓冲区尺寸。[新机搭建与复测](ascend950_board.md)
+Attention 使用原生的 SAS/QLI 缓冲区尺寸。面对新版 checkpoint 的 `layer_types`，
+AFD decoder 会在创建 Attention 前回填原生组件所需的逐层压缩比。[新机搭建与复测](ascend950_board.md)
 
 这个用例运行两个 eager ModelRunnerV2 服务。前四张设备组成 Attention DP2/TP2，
 负责 Hash/普通门控、共享专家和最终加权合并。后四张组成 FFN EP4/TP1，每个 rank

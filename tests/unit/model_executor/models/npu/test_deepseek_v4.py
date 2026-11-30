@@ -13,6 +13,8 @@ from typing import cast
 
 import pytest
 
+from afd_plugin.config import AFDConfig
+
 
 @pytest.fixture
 def torch() -> ModuleType:
@@ -72,6 +74,7 @@ def construct_model(torch):
         spec="none",
         last_rank=True,
         implementation=layers.DSAImpl,
+        compression=None,
     ):
         config = SimpleNamespace(
             hidden_size=4,
@@ -84,9 +87,10 @@ def construct_model(torch):
             hc_sinkhorn_iters=3,
             rope_parameters={} if rope_parameters is None else rope_parameters,
             max_position_embeddings=128,
+            **({"compress_ratios": [0, 0]} if compression is None else compression),
         )
         vllm_config = SimpleNamespace(
-            afd=SimpleNamespace(
+            afd=AFDConfig(
                 role=role,
                 connector="CAMP2pAFDConnector",
                 compute_gate_on_attention=False,
@@ -239,6 +243,25 @@ def test_model_constructs_only_role_owned_stages(construct_model, role):
 
     assert ("model.layers.0.self_attn.weight" in parameters) == (role == "attention")
     assert ("model.layers.0.mlp.weight" in parameters) == (role == "ffn")
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_ascend_reads_the_checkpoint_compression_schedule(construct_model, legacy):
+    pytest.importorskip("vllm.transformers_utils.deepseek_v4_utils")
+    native = pytest.importorskip("vllm_ascend.utils")
+    compression = dict(
+        layer_types=["compressed_sparse_attention", "heavily_compressed_attention"],
+        compress_rates={
+            "compressed_sparse_attention": 4,
+            "heavily_compressed_attention": 128,
+        },
+        num_nextn_predict_layers=1,
+    )
+    if legacy:
+        compression["compress_ratios"] = [128, 4, 0]
+    model = construct_model(compression=compression)
+    ratios = [native.get_dsv4_compress_ratio(model.model.config, i) for i in range(3)]
+    assert ratios == ([128, 4, 0] if legacy else [4, 128, 0])
 
 
 def test_attention_layers_share_model_local_reserved_output_storage(construct_model):

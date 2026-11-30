@@ -26,6 +26,7 @@ commit=$(git -C "$repo" rev-parse HEAD)
 : "${AFD_RESULTS:?set AFD_RESULTS to a persistent results directory}"
 mkdir -p "$AFD_RESULTS"
 results=$(cd "$AFD_RESULTS" && pwd -P)
+[[ $results != / ]] || { echo "AFD_RESULTS must be a dedicated results directory" >&2; exit 2; }
 run=$(mktemp -d "$results/flash-${stage}.XXXXXXXX")
 printf 'Results: %s\n' "$run"
 exec > >(tee "$run/console.log") 2>&1
@@ -125,5 +126,7 @@ if [[ $stage == model || $stage == all ]]; then
     scenario=afd-dsv4-flash-async-cam-dp2tp2-ep4
     run_phase model python -m pytest -o addopts= -q -s --basetemp "$run/model" \
         "tests/e2e/models/deepseek_v4_flash/test_async_cam_npu.py::test_deepseek_v4_flash_async_cam[$scenario]"
+    run_phase verdict python -m tests.npu.umdk_model_verdict "$run/model" \
+        --wheel-commit "${AFD_BOARD_WHEEL_COMMIT:-$commit}"
 fi
 phase=passed

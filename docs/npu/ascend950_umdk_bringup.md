@@ -1,6 +1,6 @@
 # Ascend 950 registered-buffer transport on hardware
 
-The [November 28 board recipe](../../recipe/npu/CAMAsyncAFDConnector/deepseek_v4_flash/ascend950_board.md)
+The [0.34 board recipe](../../recipe/npu/CAMAsyncAFDConnector/deepseek_v4_flash/ascend950_board.md)
 packages the environment setup and the independent Attention, HCCL and roundtrip checks.
 
 Build a 950 plugin wheel and install it with the DeepEP `AFDBuffer` owner at
@@ -189,10 +189,12 @@ corrected steps for each FFN across all 24 source arrival orders at 1 and
 identical activations, expert IDs and weights on both sides of the comparison.
 The small TP1 profile retained its original layer and row assignments.
 
-For a device rerun, take the test script from the updated branch and use the
-wheel and OPP for that branch below. Only the test and documentation changed.
-Check the three-step BF16 result at 1, 64 and 4096 rows before the model run.
-Corrected eight-device transport and model serving still require hardware
-verification.
-[Operator packages](https://github.com/GuangyuZhu04/afd-plugin/releases/tag/ascend950-umdk-afd-243aec6)
-· [Framework packages](https://github.com/GuangyuZhu04/afd-plugin/releases/tag/ascend950-umdk-dsv4-flash-7cc7911)
+The subsequent 0.32 report records two consecutive eight-device Flash
+model passes with all ten answers and clean shutdown. On that stack the
+consumer rejected a 1024-word SAS tensor. SparseFlashMla requires 2048
+INT32 words and QLI uses 1024. The 0.34 port uses the native per-producer
+allocations and restores the per-layer compression schedule before constructing
+Attention. Use the current branch's wheel and scripts for an independent
+0.34 device result.
+[Two 0.32 runs](https://github.com/GuangyuZhu04/afd-plugin/tree/d301ff285745e902719218a3413fa084e2a622b9/docs/testing/ascend950_umdk_e2e_pass_20261128)
+· [0.34 board setup and acceptance](../../recipe/npu/CAMAsyncAFDConnector/deepseek_v4_flash/ascend950_board.md)
