@@ -234,9 +234,15 @@ def attention():
         raw = sparse_flash_mla.sparse_flash_mla_metadata(**inputs)
         torch.npu.synchronize()
         print(f"heads={heads} SAS producer={tuple(raw.shape)} {raw.dtype}", flush=True)
-        if raw.shape != (2048,) or raw.dtype != torch.int32:
+        # The producer sizes its output from the die core counts and takes no
+        # size argument, so the length is a per-SKU constant: 1024 on a 32
+        # cube / 64 vector die, 2048 on a larger one. Require the contract that
+        # actually holds everywhere -- int32 and a whole number of 1024-word
+        # blocks -- and report the observed length instead of pinning it.
+        if raw.dtype != torch.int32 or raw.numel() % 1024 != 0:
             raise RuntimeError(
-                f"SparseFlashMla producer {raw.shape}/{raw.dtype}, expected INT32[2048]"
+                f"SparseFlashMla producer {tuple(raw.shape)}/{raw.dtype}, "
+                "expected INT32 with a length that is a multiple of 1024"
             )
         metadata = cached_sas(builder, raw, starts, lengths)
         torch.testing.assert_close(metadata, raw, rtol=0, atol=0)
