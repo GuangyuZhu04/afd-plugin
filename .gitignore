@@ -239,3 +239,7 @@ __marimo__/
 # them silently, and a partial record is what made an earlier investigation
 # of this transport unrecoverable.
 !docs/testing/ascend950_umdk_e2e_pass_20261128/**/*.log
+# The Chinese-output record keeps its whole device log too, for the same
+# reason: the failure modes this project chased appear as one line among
+# megabytes, and an excerpt is what makes an investigation unrecoverable.
+!docs/testing/ascend950_umdk_chinese_output_20261130/**/*.log

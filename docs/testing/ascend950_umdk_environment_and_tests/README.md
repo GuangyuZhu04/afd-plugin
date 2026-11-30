@@ -73,6 +73,10 @@ The model serves. Two consecutive runs of `test/11_model_e2e.sh` reported
 `acceptance_passed=True` with ten correct answers out of ten, both roles
 started, all eight UMDK buffers registered, and cleanup passed.
 
+Chinese output was checked separately: ten Chinese prompts, ten correct
+answers, hanzi and full-width punctuation intact. See
+[the Chinese record](../ascend950_umdk_chinese_output_20261130/README.md).
+
 That closed the last blocker, a metadata size contract mismatch fixed by the
 SAS buffer patch in
 [the sibling fix directory](../ascend950_umdk_dsa_sas_metadata_fix_20261128/README.md).

@@ -1,0 +1,502 @@
+[
+  {
+    "index": 0,
+    "prompt": "请用中文回答：三加五等于多少？只回答数字。",
+    "started_at": 2279721.492086043,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-90208f56eca3c8e1\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"8\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":19,\"total_tokens\":21,\"completion_tokens\":2,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-90208f56eca3c8e1",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "8",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 21,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279723.438915159
+  },
+  {
+    "index": 1,
+    "prompt": "请用一句中文回答：中国的首都是哪座城市？",
+    "started_at": 2279721.513110037,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-82bf6c8f85e2a178\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"中国的首都是北京。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":23,\"completion_tokens\":6,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-82bf6c8f85e2a178",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "中国的首都是北京。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 23,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279724.479161048
+  },
+  {
+    "index": 2,
+    "prompt": "请默写李白的静夜思全诗，只输出诗句。",
+    "started_at": 2279721.513360339,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-b65bc02e6c66b7f1\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"床前明月光，疑是地上霜。举头望明月，低头思故乡。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":19,\"total_tokens\":39,\"completion_tokens\":20,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-b65bc02e6c66b7f1",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 39,
+        "completion_tokens": 20,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279728.141099791
+  },
+  {
+    "index": 3,
+    "prompt": "请回答：NPU 的中文全称是什么？",
+    "started_at": 2279721.5136261,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-9a056510ef704f3d\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NPU 的中文全称是**神经网络处理器**（Neural Processing Unit）。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":16,\"total_tokens\":35,\"completion_tokens\":19,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-9a056510ef704f3d",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "NPU 的中文全称是**神经网络处理器**（Neural Processing Unit）。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 16,
+        "total_tokens": 35,
+        "completion_tokens": 19,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279727.941249655
+  },
+  {
+    "index": 4,
+    "prompt": "小明有 10 个苹果，给了小红 3 个，又买了 5 个，最后还剩几个？请用中文简短说明并给出数字。",
+    "started_at": 2279721.513779421,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-99f413cfca6fa8dd\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"小明原来有10个苹果，给了小红3个，剩下7个；又买了5个，现在有12个。  \\n12\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":39,\"total_tokens\":68,\"completion_tokens\":29,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-99f413cfca6fa8dd",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "小明原来有10个苹果，给了小红3个，剩下7个；又买了5个，现在有12个。  \n12",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 68,
+        "completion_tokens": 29,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279730.162680453
+  },
+  {
+    "index": 5,
+    "prompt": "请用中文回答：三加五等于多少？只回答数字。",
+    "started_at": 2279721.513922182,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-a7c32e0ee9f4855e\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"8\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":19,\"total_tokens\":21,\"completion_tokens\":2,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-a7c32e0ee9f4855e",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "8",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 21,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279724.004432858
+  },
+  {
+    "index": 6,
+    "prompt": "请用一句中文回答：中国的首都是哪座城市？",
+    "started_at": 2279721.514057873,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-999047fbd47fe78b\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"中国的首都是北京。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":23,\"completion_tokens\":6,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-999047fbd47fe78b",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "中国的首都是北京。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 23,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279724.923815876
+  },
+  {
+    "index": 7,
+    "prompt": "请默写李白的静夜思全诗，只输出诗句。",
+    "started_at": 2279721.514183824,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-a9274a39251448b0\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"床前明月光，疑是地上霜。举头望明月，低头思故乡。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":19,\"total_tokens\":39,\"completion_tokens\":20,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-a9274a39251448b0",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 39,
+        "completion_tokens": 20,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279728.170327517
+  },
+  {
+    "index": 8,
+    "prompt": "请回答：NPU 的中文全称是什么？",
+    "started_at": 2279721.514308945,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-8f4cbc9e504c5c2a\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NPU 的中文全称是**神经网络处理器**（Neural Processing Unit）。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":16,\"total_tokens\":35,\"completion_tokens\":19,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-8f4cbc9e504c5c2a",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "NPU 的中文全称是**神经网络处理器**（Neural Processing Unit）。",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 16,
+        "total_tokens": 35,
+        "completion_tokens": 19,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279727.912504382
+  },
+  {
+    "index": 9,
+    "prompt": "小明有 10 个苹果，给了小红 3 个，又买了 5 个，最后还剩几个？请用中文简短说明并给出数字。",
+    "started_at": 2279721.514426056,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-a30d6a0778a1eaaa\",\"object\":\"chat.completion\",\"created\":1796004170,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"小明原来有10个苹果，给了小红3个，剩下7个；又买了5个，现在有12个。  \\n12\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp2-dp2-ep-3c35f358\",\"usage\":{\"prompt_tokens\":39,\"total_tokens\":68,\"completion_tokens\":29,\"prompt_tokens_details\":null,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-a30d6a0778a1eaaa",
+      "object": "chat.completion",
+      "created": 1796004170,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "小明原来有10个苹果，给了小红3个，剩下7个；又买了5个，现在有12个。  \n12",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.32.0-tp2-dp2-ep-3c35f358",
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 68,
+        "completion_tokens": 29,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2279730.194716128
+  }
+]

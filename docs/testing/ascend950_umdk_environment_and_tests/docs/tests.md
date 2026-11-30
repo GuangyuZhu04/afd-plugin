@@ -84,6 +84,20 @@ for the word "failed": it prints `Concurrent completions: 10/10 passed` on
 success, and a search for a phrase that does not exist there will report a
 passing run as a failure.
 
+### Asking different questions
+
+The prompts are built in `tests/e2e/models/deepseek_v4_flash/completions.py`
+and the answer is compared to an exact sum two lines later, so a different
+question needs both edited together. The record in
+[`../ascend950_umdk_chinese_output_20261130/`](../ascend950_umdk_chinese_output_20261130/README.md)
+does this on an **extracted copy** of `tests/`, leaving the checkout clean.
+
+Do not try to launch the two services yourself to ask something new.
+`CAMAsyncAFDConnector` establishes its transport during a coordinated startup;
+two independently started `vllm serve` processes fail in
+`hcclCommInitRootInfoConfig` with error 4. Rewrite the copy and let the harness
+start the deployment.
+
 > This case is a smoke test. Its own README records that A5 can corrupt part of
 > a concurrent batch, so a pass means the ten requests were served, not that the
 > answers are correct. Read the answer check the case reports rather than
