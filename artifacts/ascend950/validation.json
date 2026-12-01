@@ -1,0 +1,18 @@
+{
+  "source_commit": "6ba262ac2282b46bb1d8d0644429b4a60131e780",
+  "platform": "Ascend 950, CPython 3.12, Linux aarch64",
+  "torch_namespace": "afd_async_op_lib",
+  "dispatcher_meta_and_expert_tests_passed": 39,
+  "retired_compact_registrations_absent": 4,
+  "npu_hardware_run": false,
+  "kernel_sha256": {
+    "op_impl/ai_core/tbe/kernel/ascend950/afd_async_combine_recv/AfdAsyncCombineRecv_91445775f2d9669ef191a49c071d5d12.o": "cba86c31c1e8985fb59634b9a29607489ae991a294891cfbae0d37ea20be69b2",
+    "op_impl/ai_core/tbe/kernel/ascend950/afd_async_combine_send/AfdAsyncCombineSend_48465ce580a02d1113cc267b7418247f.o": "86bac5bbcdca07569d8fbdbdaa679f9b214c028e949e69f4cc44118b96714424",
+    "op_impl/ai_core/tbe/kernel/ascend950/afd_async_dispatch_recv/AfdAsyncDispatchRecv_67f9fc3b57d7d643eeb38619d77d0bbb.o": "e9bc38ec00c415cc7ec524e04dc993d710440f2c70df1ce860f22ee6232eeb20",
+    "op_impl/ai_core/tbe/kernel/ascend950/afd_async_dispatch_send/AfdAsyncDispatchSend_21c646510794c58ff569a30a2208ad7f.o": "bf42bc04c4352d2144f3eafda741e7a027e7559c1a2dbbabef0287b876606a43"
+  },
+  "sha256": {
+    "vllm_afd_plugin-0.0.0+g6ba262ac-cp312-cp312-linux_aarch64.whl": "8dd6302d8772bb4758ac0adb85a196abca830a956340cbb0060ceb4038b8e684",
+    "AFD_ascend950.run": "c499d8268df19830dbfaae802270f39f5ad36ee68950e8b5c656ff7bcbbe2bc0"
+  }
+}
