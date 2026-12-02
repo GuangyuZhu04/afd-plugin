@@ -1,0 +1,40 @@
+{
+  "packages": {
+    "vllm": "0.34.0",
+    "vllm-ascend": "0.1.dev1+g7dcdb690c.d20261202",
+    "vllm-afd-plugin": "0.0.0+g6ba262a",
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0.post7"
+  },
+  "source_commits": {
+    "vllm": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "vllm-ascend": "7dcdb690caf879a17ab07382880d5773f5202e20"
+  },
+  "packaged_kernel_sha256": {
+    "AfdAsyncDispatchSend_21c646510794c58ff569a30a2208ad7f.o": "6eb5fc79bee9a98f5d5a9d0162038f5ded9bf1a1693eb16c9c02224da0ee866d",
+    "AfdAsyncDispatchSend_21c646510794c58ff569a30a2208ad7f.json": "c16d2abf64a1f7504321bf5b1b048363e53de9a9681106782b357ecc2659673f",
+    "AfdAsyncDispatchRecv_67f9fc3b57d7d643eeb38619d77d0bbb.o": "c9c16e1c374e0b0f96adeb9fc6dfb1df581573e450d0e69b4e4a28d961e724a4",
+    "AfdAsyncDispatchRecv_67f9fc3b57d7d643eeb38619d77d0bbb.json": "a000a18d8c62c7d5e67b9b431dc8fb4c7ee2b007fe004601765785bf31f638fa",
+    "AfdAsyncCombineSend_48465ce580a02d1113cc267b7418247f.o": "184d0a29bd6cad5332fb58419d81ad33f77c2ae650ddd9d104b87796ff9e1543",
+    "AfdAsyncCombineSend_48465ce580a02d1113cc267b7418247f.json": "93ca089b3360b000a29ec2cece752ca23d2ecd758a040a18f4d9eb0742747040",
+    "AfdAsyncCombineRecv_91445775f2d9669ef191a49c071d5d12.o": "1edd495329d37d17a5fdc83ba63786aac48f031756cc7f761954ca9f4da2c0e2",
+    "AfdAsyncCombineRecv_91445775f2d9669ef191a49c071d5d12.json": "52ea7ca64211618cb365d26dd284101f10f1da922a01d5f28cd175a27ce490f3"
+  },
+  "plugin_opapi": "/work/afd/build.QGA1rcks/venv/lib/python3.12/site-packages/afd_plugin/_cann_ops_custom/vendors/afd-plugin/op_api/lib/libafd_async_opapi.so",
+  "vendor_search_path": "/work/afd/build.QGA1rcks/venv/lib/python3.12/site-packages/vllm_ascend/_cann_ops_custom/vendors/custom_transformer:/work/afd/build.QGA1rcks/venv/lib/python3.12/site-packages/afd_plugin/_cann_ops_custom/vendors/afd-plugin:/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer",
+  "devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "cann_log_paths": {
+    "ASCEND_WORK_PATH": "/results/flash-model.anfnG7yf",
+    "ASCEND_PROCESS_LOG_PATH": "/results/flash-model.anfnG7yf/plog",
+    "ASCEND_DUMP_PATH": "/results/flash-model.anfnG7yf/extra-info"
+  }
+}

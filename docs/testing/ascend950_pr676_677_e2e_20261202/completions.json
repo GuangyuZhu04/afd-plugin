@@ -1,0 +1,492 @@
+[
+  {
+    "index": 0,
+    "prompt": "Compute 12 + 7. Reply with just the number.",
+    "started_at": 2461939.568621436,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-91802d1a0f045a07\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"19\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-91802d1a0f045a07",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "19",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.417718715
+  },
+  {
+    "index": 1,
+    "prompt": "Compute 13 + 7. Reply with just the number.",
+    "started_at": 2461939.60433081,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-8734652509410e40\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"20\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-8734652509410e40",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "20",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.411431276
+  },
+  {
+    "index": 2,
+    "prompt": "Compute 14 + 7. Reply with just the number.",
+    "started_at": 2461939.604588632,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-bca9911dd4044b50\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"21\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-bca9911dd4044b50",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "21",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.934724453
+  },
+  {
+    "index": 3,
+    "prompt": "Compute 15 + 7. Reply with just the number.",
+    "started_at": 2461939.604853853,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-8b152497d8ccbc3c\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"22\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-8b152497d8ccbc3c",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "22",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.931999356
+  },
+  {
+    "index": 4,
+    "prompt": "Compute 16 + 7. Reply with just the number.",
+    "started_at": 2461939.605017795,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-9eb69afd1bfedf7d\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"23\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-9eb69afd1bfedf7d",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "23",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.934578872
+  },
+  {
+    "index": 5,
+    "prompt": "Compute 17 + 7. Reply with just the number.",
+    "started_at": 2461939.605165325,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-be931a8cbdf41b87\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"24\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-be931a8cbdf41b87",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "24",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.93265687
+  },
+  {
+    "index": 6,
+    "prompt": "Compute 18 + 7. Reply with just the number.",
+    "started_at": 2461939.605304566,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-9dcf03ea989c1f59\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"25\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-9dcf03ea989c1f59",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "25",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.935320876
+  },
+  {
+    "index": 7,
+    "prompt": "Compute 19 + 7. Reply with just the number.",
+    "started_at": 2461939.605440497,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-8da69c27bbf052a0\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"26\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-8da69c27bbf052a0",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "26",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.932782441
+  },
+  {
+    "index": 8,
+    "prompt": "Compute 20 + 7. Reply with just the number.",
+    "started_at": 2461939.605567328,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-9b9447be84c5bfaa\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"27\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-9b9447be84c5bfaa",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "27",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.935485367
+  },
+  {
+    "index": 9,
+    "prompt": "Compute 21 + 7. Reply with just the number.",
+    "started_at": 2461939.605689849,
+    "status_code": 200,
+    "response_body": "{\"id\":\"chatcmpl-8cd5cf3236911735\",\"object\":\"chat.completion\",\"created\":1796186388,\"model\":\"dsv4-flash-attention\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"28\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp2-dp2-ep-d93bfe39\",\"usage\":{\"prompt_tokens\":17,\"total_tokens\":19,\"completion_tokens\":2,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+    "response": {
+      "id": "chatcmpl-8cd5cf3236911735",
+      "object": "chat.completion",
+      "created": 1796186388,
+      "model": "dsv4-flash-attention",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "28",
+            "refusal": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.34.0-tp2-dp2-ep-d93bfe39",
+      "usage": {
+        "prompt_tokens": 17,
+        "total_tokens": 19,
+        "completion_tokens": 2,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "finished_at": 2461972.933144593
+  }
+]

@@ -1,0 +1,20 @@
+commit=6ba262ac2282b46bb1d8d0644429b4a60131e780
+python=/work/afd/build.QGA1rcks/venv/bin/python
+devices=0,1,2,3,4,5,6,7
+stage=model
+plugin 0.0.0+g6ba262a /work/afd/build.QGA1rcks/venv/lib/python3.12/site-packages/afd_plugin/__init__.py {"archive_info": {"hash": "sha256=f7a52cddb446c510b1c6a633e22834a292cee44d1bb0d90063bc238413b44613", "hashes": {"sha256": "f7a52cddb446c510b1c6a633e22834a292cee44d1bb0d90063bc238413b44613"}}, "url": "file:///work/afd/build.QGA1rcks/wheels/plugin/vllm_afd_plugin-0.0.0%2Bg6ba262a-cp312-cp312-linux_aarch64.whl"}
+wheel_commit 6ba262ac2282b46bb1d8d0644429b4a60131e780
+vllm_ascend_dsa_source_sha256 6f2884288667e94e84c28dcca1bb8231f6ced9834b1d8c30df3c9d68ecae8fc9
+plugin_opapi /work/afd/build.QGA1rcks/venv/lib/python3.12/site-packages/afd_plugin/_cann_ops_custom/vendors/afd-plugin/op_api/lib/libafd_async_opapi.so
+Version=25.1.rc2
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+log_version=1.0
+prof_version=2.0
+dvppkernels_version=1.1
+tsfw_version=1.0
+Innerversion=V100R001C10SPC101B200
+compatible_version=[V100R001C21],[V100R001C22],[V100R001C23],[V100R001C25],[V100R001C10]
+compatible_version_fw=[7.0.0,9.9.9]
+package_version=25.1.rc2

@@ -228,3 +228,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# The upstream-PR test record keeps its whole device logs. The *.log rule
+# above would drop them silently; partial evidence is what made an earlier
+# investigation on this board unrecoverable.
+!docs/testing/ascend950_pr676_677_e2e_20261202/**/*.log
